@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat — CircleNet</title>
+  <link rel="icon" href="/images/circlenet-logo.jpg" type="image/jpeg" />
+  <script>(function(){try{var t=localStorage.getItem('connecthub_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="main-content" class="main-content">
+      <div class="card chat-container" id="chat-container">
+        <aside class="chat-sidebar" aria-label="Conversations">
+          <div class="chat-sidebar-header">
+            <h2 class="chat-sidebar-title">Messages</h2>
+            <input
+              type="search"
+              id="chat-search-input"
+              class="form-input"
+              placeholder="Search followers &amp; following..."
+              aria-label="Search contacts"
+            />
+          </div>
+          <div class="chat-contacts-list" id="chat-contacts-list">
+            <div class="spinner-wrap">
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Loading contacts...</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="chat-main" aria-label="Conversation">
+          <div class="chat-placeholder" id="chat-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            <h3 style="margin:0;color:var(--text-primary);">Your Conversations</h3>
+            <p style="margin:0;font-size:0.9rem;">Select a follower or someone you follow to start chatting.</p>
+          </div>
+
+          <div id="chat-active-pane" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+            <header class="chat-header">
+              <button type="button" class="icon-btn chat-back-btn" id="chat-back-btn" aria-label="Back to conversations">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <a href="/profile.html" id="chat-partner-link" class="chat-partner-info">
+                <img id="chat-partner-avatar" src="" alt="" class="avatar avatar-sm" />
+                <div style="min-width:0;">
+                  <div id="chat-partner-name" class="chat-partner-name"></div>
+                  <div id="chat-partner-handle" class="chat-partner-handle"></div>
+                </div>
+              </a>
+            </header>
+
+            <div class="chat-messages" id="chat-messages"></div>
+
+            <form id="chat-form" class="chat-form" autocomplete="off">
+              <input
+                type="text"
+                id="chat-input"
+                class="form-input"
+                placeholder="Type a message..."
+                maxlength="2000"
+                required
+              />
+              <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

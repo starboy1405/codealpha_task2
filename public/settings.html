@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — CircleNet</title>
+  <link rel="icon" href="/images/circlenet-logo.jpg" type="image/jpeg" />
+  <script>(function(){try{var t=localStorage.getItem('connecthub_theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main id="main-content" class="main-content">
+      <div class="settings-container">
+        <!-- Account Details -->
+        <section class="card" aria-labelledby="account-details-title">
+          <div class="card-body">
+            <div class="settings-section-header">
+              <div>
+                <h2 id="account-details-title" class="settings-section-title">Account Details</h2>
+                <p class="settings-section-desc">View and update your profile information.</p>
+              </div>
+              <a id="settings-profile-link" href="/profile.html" class="btn btn-secondary btn-sm">View Profile</a>
+            </div>
+
+            <div class="settings-account-summary">
+              <img id="settings-avatar" src="" alt="Profile picture" class="avatar avatar-lg" />
+              <div class="settings-account-meta">
+                <div id="settings-display-name" class="settings-account-name">Loading...</div>
+                <div id="settings-display-email" class="settings-account-sub"></div>
+                <div id="settings-display-joined" class="settings-account-sub" style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;"></div>
+              </div>
+            </div>
+
+            <form id="settings-account-form">
+              <div class="form-group">
+                <label for="settings-full-name" class="form-label">Full Name</label>
+                <input type="text" id="settings-full-name" class="form-input" maxlength="100" required />
+              </div>
+
+              <div class="form-group">
+                <label for="settings-username" class="form-label">Username</label>
+                <input type="text" id="settings-username" class="form-input" maxlength="50" required />
+              </div>
+
+              <div class="form-group">
+                <label for="settings-email" class="form-label">Email</label>
+                <input type="email" id="settings-email" class="form-input" disabled />
+              </div>
+
+              <div class="form-group">
+                <label for="settings-bio" class="form-label">Bio</label>
+                <textarea id="settings-bio" class="form-textarea" rows="3" maxlength="500" placeholder="Write something about yourself..."></textarea>
+              </div>
+
+              <button type="submit" id="settings-save-btn" class="btn btn-primary">Save Changes</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Account Privacy (Public / Private) -->
+        <section class="card" aria-labelledby="privacy-title">
+          <div class="card-body">
+            <div class="settings-section-header">
+              <div>
+                <h2 id="privacy-title" class="settings-section-title">Account Privacy</h2>
+                <p class="settings-section-desc">Choose whether your profile appears in Explore.</p>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Private Account</div>
+                <div class="settings-row-desc" id="privacy-status">Your account is Public and visible in Explore.</div>
+              </div>
+              <label class="switch" aria-label="Toggle private account">
+                <input type="checkbox" id="settings-private-toggle" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Appearance / Dark Mode -->
+        <section class="card" aria-labelledby="appearance-title">
+          <div class="card-body">
+            <div class="settings-section-header">
+              <div>
+                <h2 id="appearance-title" class="settings-section-title">Appearance</h2>
+                <p class="settings-section-desc">Customize how CircleNet looks on your device.</p>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Dark Mode</div>
+                <div class="settings-row-desc" id="dark-mode-status">Switch between light and dark theme.</div>
+              </div>
+              <label class="switch" aria-label="Toggle dark mode">
+                <input type="checkbox" id="settings-dark-mode-toggle" />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Log Out & Delete Account -->
+        <section class="card" aria-labelledby="session-title">
+          <div class="card-body">
+            <div class="settings-section-header">
+              <div>
+                <h2 id="session-title" class="settings-section-title">Account Session</h2>
+                <p class="settings-section-desc">Sign out or permanently delete this account.</p>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-info">
+                <div class="settings-row-title">Log out</div>
+                <div class="settings-row-desc">You can sign back in anytime with your username or email.</div>
+              </div>
+              <button type="button" id="settings-logout-btn" class="btn btn-secondary">Log out</button>
+            </div>
+
+            <div class="settings-row" id="settings-delete-row" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-color);">
+              <div class="settings-row-info">
+                <div class="settings-row-title" style="color:var(--danger);">Delete Account</div>
+                <div class="settings-row-desc">Permanently delete this account and all its posts, comments, likes, and messages.</div>
+              </div>
+              <button type="button" id="settings-delete-account-btn" class="btn btn-danger">Delete Account</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/settings.js"></script>
+</body>
+</html>
